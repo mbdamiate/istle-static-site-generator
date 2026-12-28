@@ -1,4 +1,5 @@
 (table :name "static-site-generator"
+       :istle "0.1.0"
        :modules ["markdown" "layout"]
        :packages (table "web-framework" (table :repository "https://github.com/mbdamiate/istle-web-framework"
-                                               :version "0.1.0")))
+                                               :version "0.1.1")))
