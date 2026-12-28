@@ -1,13 +1,14 @@
 # Istle Static Site Generator
 
-A program written in Istle that turns a directory of Markdown files into a site of HTML pages, with no scripts and nothing taken from other sites. It is also a package, whose reader of Markdown other programs can use. ADR-069 in *Istle ADRs* explains its choices.
+A program written in Istle that turns a directory of Markdown files into a site of HTML pages, with no scripts and nothing taken from other sites. It is also a package, whose reader of Markdown other programs can use. ADR-069 in [*Istle ADRs*](https://github.com/mbdamiate/istle/blob/main/docs/adrs.md) explains its choices.
 
 ## Making a site
 
-The program receives the directory with the documents and that of the site:
+The program receives the directory with the documents and that of the site. In a copy of this repository, `istle packages fetch` gets the [web framework](https://github.com/mbdamiate/istle-web-framework), which it uses:
 
 ```sh
-istle packages/static-site-generator/main.ist --title Istle --link-titles docs build/site
+istle packages fetch
+istle main.ist --title Istle --link-titles docs build/site
 ```
 
 It ends with a line such as `12 files, 0 broken links`.
@@ -64,11 +65,12 @@ A line that goes on in a list or in a quote needs the indentation of the item, o
 
 ## Using the reader
 
-`markdown` is a module of the package, which a program uses once its `project.ist` says where the directory is (*Istle Reference*, Projects and packages):
+`markdown` is a module of the package, which a program uses once its `project.ist` says which version it uses and `istle packages fetch` gets it ([*Istle Reference*](https://github.com/mbdamiate/istle/blob/main/docs/reference.md), Projects and packages):
 
 ```lisp
 (table :name "reader"
-       :packages (table "static-site-generator" (table :directory "../istle/packages/static-site-generator")))
+       :packages (table "static-site-generator" (table :repository "https://github.com/mbdamiate/istle-static-site-generator"
+                                                       :version "0.1.0")))
 ```
 
 | Name | Meaning |
@@ -168,3 +170,11 @@ The main module exports `generate-site`, which the program calls. Its `:layout` 
 - The other options are `:title`, `:style`, the text of the CSS file, and `:link-titles`.
 - The result has the paths `:written`, the links that are `:broken`, each a table with its `:page` and its `:address`, and the paths `:left` by an earlier run that are no longer part of the site.
 - The errors have the kinds `:output-inside-input`, `:same-path`, `:not-written-here`, for a file in the way, `:invalid-list`, for a list of written files that was changed, and `:invalid-text`, for a document that is not UTF-8, with the `:path` in their context. Those of the `files` library pass through.
+
+## Tests
+
+```sh
+istle test
+```
+
+`istle packages fetch` comes first, in a new copy of the repository. The CI of [Istle](https://github.com/mbdamiate/istle) also runs these tests, and the examples of this document, with the version of the language under development. The numbers of ADRs in the comments of the code are those of [*Istle ADRs*](https://github.com/mbdamiate/istle/blob/main/docs/adrs.md).

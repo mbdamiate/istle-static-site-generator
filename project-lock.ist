@@ -1,0 +1,7 @@
+; Written by istle packages, not by hand (ADR-092).
+(table
+  "web-framework"
+  (table :repository "https://github.com/mbdamiate/istle-web-framework"
+         :version "0.1.0"
+         :commit "371f1f9c0d2deeef72fc19903b62ce3990762de0"
+         :digest "sha-256:d68338e2f166ab08f3c3fba6402e9b9198e4d7a423bead27d639b319c83341d0"))
