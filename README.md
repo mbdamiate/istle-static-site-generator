@@ -70,7 +70,7 @@ A line that goes on in a list or in a quote needs the indentation of the item, o
 ```lisp
 (table :name "reader"
        :packages (table "static-site-generator" (table :repository "https://github.com/mbdamiate/istle-static-site-generator"
-                                                       :version "0.1.0")))
+                                                       :version "0.1.1")))
 ```
 
 | Name | Meaning |
@@ -177,4 +177,4 @@ The main module exports `generate-site`, which the program calls. Its `:layout` 
 istle test
 ```
 
-`istle packages fetch` comes first, in a new copy of the repository. The CI of [Istle](https://github.com/mbdamiate/istle) also runs these tests, and the examples of this document, with the version of the language under development. The numbers of ADRs in the comments of the code are those of [*Istle ADRs*](https://github.com/mbdamiate/istle/blob/main/docs/adrs.md).
+`istle packages fetch` comes first, in a new copy of the repository. The package needs Istle 0.1.0 or later, and its CI runs these tests with that version. The CI of [Istle](https://github.com/mbdamiate/istle) also runs them, and the examples of this document, with the version of the language under development. The numbers of ADRs in the comments of the code are those of [*Istle ADRs*](https://github.com/mbdamiate/istle/blob/main/docs/adrs.md).
